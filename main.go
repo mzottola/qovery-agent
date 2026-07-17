@@ -10,8 +10,14 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprint(w, "Hello World")
 }
 
+func foobarHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	fmt.Fprint(w, `{"foo": "bar"}`)
+}
+
 func main() {
 	http.HandleFunc("/", helloHandler)
+	http.HandleFunc("/foobar", foobarHandler)
 
 	log.Println("listening on :8080")
 	if err := http.ListenAndServe(":8080", nil); err != nil {
