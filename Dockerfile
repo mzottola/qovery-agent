@@ -13,6 +13,6 @@ WORKDIR /app
 
 COPY --from=builder /app/server ./server
 
-EXPOSE 8080
+EXPOSE 9123
 
 CMD ["./server"]
